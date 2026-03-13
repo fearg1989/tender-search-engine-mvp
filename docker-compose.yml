@@ -1,0 +1,29 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: buscador_backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - buscador_data:/data
+    environment:
+      - DATABASE_URL=/data/licitaciones.db
+      - CORS_ORIGINS=["http://localhost","http://localhost:5173","http://localhost:8080","http://localhost:8000"]
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: buscador_frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  buscador_data:
+    name: buscador_sqllite_data
